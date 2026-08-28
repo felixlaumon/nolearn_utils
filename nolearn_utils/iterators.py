@@ -350,10 +350,10 @@ class AdjustGammaBatchIteratorMixin(object):
     """
     Brightness permutation
     """
-    def __init__(self, adjust_gamma_p, adjust_gamma_chocies=[1.], *args, **kwargs):
+    def __init__(self, adjust_gamma_p, adjust_gamma_choices=[1.], *args, **kwargs):
         super(AdjustGammaBatchIteratorMixin, self).__init__(*args, **kwargs)
         self.adjust_gamma_p = adjust_gamma_p
-        self.adjust_gamma_chocies = adjust_gamma_chocies
+        self.adjust_gamma_choices = adjust_gamma_choices
 
     def transform(self, Xb, yb):
         Xb, yb = super(AdjustGammaBatchIteratorMixin, self).transform(Xb, yb)
@@ -362,7 +362,7 @@ class AdjustGammaBatchIteratorMixin(object):
             Xb_transformed = Xb.copy()
             random_idx = get_random_idx(Xb, self.adjust_gamma_p)
             for i in random_idx:
-                gamma = choice(self.adjust_gamma_chocies)
+                gamma = choice(self.adjust_gamma_choices)
                 Xb_transformed[i] = adjust_gamma(
                     Xb[i].transpose(1, 2, 0), gamma=gamma
                 ).transpose(2, 0, 1)
